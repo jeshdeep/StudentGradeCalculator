@@ -1,0 +1,52 @@
+package DEMO;
+import java.util.*;
+public class StudentGrade{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int total = 0;
+        System.out.println("Enter no. of subjects");
+        int n = sc.nextInt();
+        System.out.println("Enter marks of each subject");
+        for (int i = 1;i<=n;i++){
+            int  marks;
+            while (true){
+                System.out.print("sub "+ i+" " );
+                marks = sc.nextInt();
+                if((marks>=0) && (marks <=100)){
+                    total += marks;
+                    break;
+                }
+                else{
+                    System.out.println("Invalid input");
+                }
+            }
+
+        }
+        double avg = (double) total/n;
+        char Grade;
+        if(avg>=90){
+            Grade = 'A';
+
+        }
+        else if(avg>=75){
+            Grade ='B';
+
+        }
+        else if(avg>=60){
+            Grade ='C';
+
+        }
+        else if(avg>=40){
+            Grade ='D';
+
+        }
+        else{
+            Grade ='F';
+        }
+        System.out.println("------Result------");
+        System.out.println("Total = "+ total);
+        System.out.println("Average = "+ avg);
+        System.out.println("Grade = "+ Grade);
+        sc.close();
+    }
+}
